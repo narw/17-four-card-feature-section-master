@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+    --accent-2: hsl(0, 78%, 62%);
+    --accent-1: hsl(180, 62%, 55%);
+    --accent-3: hsl(34, 97%, 64%);
+    --accent-4: hsl(212, 86%, 64%);
+
+    --grey-500: hsl(234, 12%, 34%);
+    --grey-400: hsl(212, 6%, 44%);
+    --white: hsl(0, 0%, 100%);
+
+    --fw-200: 200;
+    --fw-400: 400;
+    --fw-600: 600;
+}
+
+body {
+    font-family: Poppings, sans-serif;
+    font-size: 15px;
+    color: var(--grey-500);
+    background: hsl(0, 0%, 98%);
+    width: min(100%, 315px);
+    margin: 0 auto;
+}
+
+.intro {
+    padding: 57px 16px;    
+}
+
+.intro__subtitle {
+    font-size: 25px;
+    font-weight: 100;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.intro__title {
+    font-size: 26px;
+    font-weight: var(--fw-600);
+}
+
+.intro__text {
+    margin-block-start: 15px;
+    text-align: center;
+    letter-spacing: 0.9px;
+    line-height: 1.35;
+}
+
+.cards {
+    display: grid;
+    gap: 32px;
+    margin-block-start: 4px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    gap: 5px;
+    align-items: flex-start;
+    min-height: 250px;
+    padding-inline: 33px 31px;
+    padding-block: 27px 47px;
+    border-radius: 10px;
+    box-shadow: 0px 10px 24px 0px rgba(66, 68, 90, 0.1);
+
+    > img {
+        margin-block-start: auto;
+        align-self: flex-end;
+    }
+}
+
+.card__title {
+    font-size: 20px;
+    font-weight: var(--fw-600);
+    letter-spacing: 0.5px;
+}
+
+.card__text {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.9px;
+}
+
+.accent-1 {
+    border-top: 5px solid var(--accent-1);
+}
+
+.accent-2 {
+    border-top: 5px solid var(--accent-2);
+}
+
+.accent-3 {
+    border-top: 5px solid var(--accent-3);
+}
+
+.accent-4 {
+    border-top: 5px solid var(--accent-4);
+}
+
+@media (width >= 1200px) {
+    body {
+        width: unset;
+    }
+
+    main {
+        padding-block: 44px;
+    }
+
+    .intro {
+        display: flex;
+        flex-direction: column;        
+        justify-content: center;
+        align-items: center;
+        max-width: 540px;
+        margin-block: 4px 16px;
+        margin-inline: auto;
+    }
+
+    .intro__text {
+        margin-block-start: 10px;
+    }
+
+    .cards {
+        justify-content: center;
+        grid-template-columns: repeat(3, 350px);        
+        grid-template-areas: 
+        ". t ."
+        "s t c"
+        "s k c"
+        ". k .";
+    }
+
+    .accent-1 {
+        grid-area: s;
+    }
+
+    .accent-2 {
+        grid-area: t;
+    }
+
+    .accent-3 {
+        grid-area: k;
+    }
+
+    .accent-4 {
+        grid-area: c;
+    }
+
+    .card {
+        max-width: 350px;
+    }
+
+    .intro__subtitle,
+    .intro__title {
+        font-size: 36px;
+        letter-spacing: 1.3px;
+    }
+
+    .intro__title {
+        line-height: 1.7;
+    }
+}
